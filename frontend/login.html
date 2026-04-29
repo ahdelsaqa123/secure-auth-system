@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <div class="nav">
+    <button onclick="go('index.html')">Home</button>
+    <button onclick="go('register.html')">Register</button>
+  </div>
+
+  <h2>Login</h2>
+
+  <input id="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Password">
+
+  <button onclick="login()">Login</button>
+
+</div>
+
+<script>
+function go(p) {
+  window.location.href = p;
+}
+
+function login() {
+  fetch("http://localhost:3000/api/auth/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      email: email.value,
+      password: password.value
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    localStorage.setItem("userId", data.userId);
+    window.location = "2fa.html";
+  });
+}
+</script>
+
+</body>
+</html>

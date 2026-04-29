@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h2>Dashboard</h2>
+
+  <button onclick="goAdmin()">Admin Page</button>
+  <button onclick="goManager()">Manager Page</button>
+  <button onclick="goUser()">User Profile</button>
+  <button onclick="logout()">Logout</button>
+
+  <p id="result"></p>
+</div>
+
+<script>
+const API = "http://127.0.0.1:3000/api";
+const token = localStorage.getItem("token");
+
+function showResult(text, isError = false) {
+  const p = document.getElementById("result");
+  p.innerText = text;
+  p.style.color = isError ? "red" : "green";
+}
+
+function goAdmin() {
+  fetch(API + "/admin", {
+    headers: {
+      Authorization: token
+    }
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.message) {
+      showResult(data.message, data.message.includes("denied"));
+    } else {
+      showResult("Admin page loaded ✅");
+    }
+  })
+  .catch(() => showResult("Error contacting server", true));
+}
+
+function goManager() {
+  fetch(API + "/manager", {
+    headers: {
+      Authorization: token
+    }
+  })
+  .then(res => res.json())
+  .then(data => {
+    showResult(data.message, data.message.includes("denied"));
+  })
+  .catch(() => showResult("Error contacting server", true));
+}
+
+function goUser() {
+  fetch(API + "/profile", {
+    headers: {
+      Authorization: token
+    }
+  })
+  .then(res => res.json())
+  .then(data => {
+    showResult(data.message, data.message.includes("denied"));
+  })
+  .catch(() => showResult("Error contacting server", true));
+}
+
+function logout() {
+  localStorage.clear();
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

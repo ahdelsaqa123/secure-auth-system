@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <div class="nav">
+    <button onclick="go('index.html')">Home</button>
+    <button onclick="go('login.html')">Login</button>
+  </div>
+
+  <h2>Register</h2>
+
+  <input id="name" placeholder="Name">
+  <input id="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Password">
+
+  <select id="role">
+    <option value="user">User</option>
+    <option value="manager">Manager</option>
+    <option value="admin">Admin</option>
+  </select>
+
+  <button onclick="register()">Register</button>
+
+  <img id="qr">
+
+</div>
+
+<script>
+function go(p) {
+  window.location.href = p;
+}
+
+function register() {
+  fetch("http://localhost:3000/api/auth/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      name: name.value,
+      email: email.value,
+      password: password.value,
+      role: role.value
+    })
+  })
+  .then(res => res.json())
+  .then(data => qr.src = data.qrCode);
+}
+</script>
+
+</body>
+</html>

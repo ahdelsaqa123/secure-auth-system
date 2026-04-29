@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>2FA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <h2>Two Factor Authentication</h2>
+
+  <input id="code" placeholder="6-digit code">
+
+  <!-- 👇 مهم جدًا type="button" -->
+  <button type="button" onclick="verify()">Verify</button>
+
+  <p id="msg"></p>
+
+</div>
+
+<script>
+function verify() {
+  fetch("http://localhost:3000/api/auth/verify-2fa", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      userId: localStorage.getItem("userId"),
+      token: document.getElementById("code").value
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (!data.token) {
+      document.getElementById("msg").innerText = "Invalid 2FA code";
+      return;
+    }
+    localStorage.setItem("token", data.token);
+    window.location.href = "dashboard.html";
+  })
+  .catch(err => {
+    document.getElementById("msg").innerText = "Error verifying code";
+  });
+}
+</script>
+
+</body>
+</html>
+``
